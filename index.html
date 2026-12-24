@@ -81,7 +81,7 @@ section{background:var(--panel);border-radius:18px;padding:18px;margin:22px 0}
 .light-bulb:nth-child(5){--bulb-color:#d38cff}
 .light-bulb:nth-child(6){--bulb-color:#ff9a52}
 .light-string.lit .light-bulb{background:var(--bulb-color);opacity:1;box-shadow:0 0 14px var(--bulb-color);animation:twinkle 1.2s ease-in-out infinite alternate}
-.light-string.lit .light-bulb:nth-child(2n){animation-delay:.35s}
+.light-string.lcanit .light-bulb:nth-child(2n){animation-delay:.35s}
 @keyframes twinkle{to{filter:brightness(1.35);box-shadow:0 0 20px var(--bulb-color)}}
 @media(max-width:480px){#home>.home-actions{flex-direction:column;gap:10px}}
 @media(prefers-reduced-motion:reduce){.door{transition:none}#snow{display:none}.light-bulb{animation:none!important}}
@@ -302,7 +302,11 @@ const response=createAccount?await supabaseClient.auth.signUp({email,password}):
 if(response.error)throw response.error;
 if(createAccount&&!response.data.session)$("ownerAuthStatus").textContent="Check your email to confirm your account, then sign in.";
 else $("ownerAuthStatus").textContent="Signed in.";
-}catch(error){console.error(createAccount?"Unable to create owner account.":"Unable to sign in.",error);$("ownerAuthStatus").textContent=createAccount?"Couldn’t create account. Check the email and try again.":"Couldn’t sign in. Check your email and password."}
+}catch(error){
+console.error(createAccount?"Unable to create owner account.":"Unable to sign in.",error);
+const detail=error&&typeof error.message==="string"?error.message:"Unknown authentication error.";
+$("ownerAuthStatus").textContent=`${createAccount?"Couldn’t create account":"Couldn’t sign in"}: ${detail}`;
+}
 }
 async function createSharedTree(){
 $("createSharedTree").disabled=true;$("ownerStatus").textContent="Creating your shareable tree…";
