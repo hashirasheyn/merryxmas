@@ -36,10 +36,14 @@ section{background:var(--panel);border-radius:18px;padding:18px;margin:22px 0}
 #count{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
 .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .gift{font-size:2.4rem;background:var(--pine)}
-#tree{position:relative;width:260px;height:300px;margin:auto;cursor:pointer}
+#tree{position:relative;width:260px;height:300px;margin:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 #tree .leaf{position:absolute;inset:0 0 30px;background:var(--pine);clip-path:polygon(50% 0,75% 35%,64% 35%,88% 68%,76% 68%,100% 100%,0 100%,24% 68%,12% 68%,36% 35%,25% 35%)}
 #tree .trunk{position:absolute;bottom:0;left:112px;width:36px;height:30px;background:#7a4a2b}
-.orn{position:absolute;transform:translate(-50%,-50%);font-size:1.5rem;pointer-events:none}
+.orn{position:absolute;width:32px;height:40px;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 2px 2px #091a3280)}
+.orn svg{display:block;width:100%;height:100%;overflow:visible}
+.orn .emoji-hanger{display:flex;height:100%;align-items:center;flex-direction:column}
+.orn .orn-thread{width:1.5px;height:6px;border-radius:1px;background:#f9dfa0}
+.orn .orn-icon{font-size:1.5rem;line-height:1}
 .scratch-wrap{position:relative;max-width:340px;margin:12px auto}
 .scratch-message{height:240px;overflow-y:auto;overscroll-behavior:contain;background:var(--snow);color:var(--night);border-radius:12px;padding:16px;text-align:left;scrollbar-color:var(--berry) #dce5f2}
 .scratch-message h3{margin:0 0 10px;color:var(--berry);font-family:"Mountains of Christmas",cursive;font-size:1.7rem;line-height:1.2}
@@ -140,8 +144,16 @@ const gifts=[...document.querySelectorAll(".gift")],savedDare=getSessionValue("x
 if(savedDare){$("dare").textContent=savedDare;gifts.forEach(b=>b.disabled=true)}
 else gifts.forEach(b=>b.onclick=()=>{const message=pick(dares);$("dare").textContent=message;gifts.forEach(g=>g.disabled=true);setSessionValue("xmasGiftMessage",message)});
 // tree
-const orn=["🔴","⭐","🔔","🍬","🎀","🔵"];
-$("tree").onclick=e=>{const r=$("tree").getBoundingClientRect(),o=document.createElement("span");o.className="orn";o.textContent=orn[Math.floor(Math.random()*orn.length)];o.style.left=e.clientX-r.left+"px";o.style.top=e.clientY-r.top+"px";$("tree").append(o)};
+const bauble=(color,shine)=>`<svg viewBox="0 0 32 40" aria-hidden="true"><path d="M16 1v5" stroke="#f9dfa0" stroke-width="2"/><rect x="12" y="5" width="8" height="4" rx="1" fill="#d9aa4d"/><circle cx="16" cy="21" r="10" fill="${color}" stroke="#fff0c2" stroke-width="1.5"/><path d="M11 18c2-5 7-7 11-5" fill="none" stroke="${shine}" stroke-width="2.5" stroke-linecap="round" opacity=".9"/><path d="M10 25c3 3 9 4 12 1" fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".55"/></svg>`;
+const hangingEmoji=icon=>`<span class="emoji-hanger" aria-hidden="true"><span class="orn-thread"></span><span class="orn-icon">${icon}</span></span>`;
+const ornaments=[
+bauble("#bf3543","#ffd8d7"),bauble("#e5ad3b","#fff1b8"),bauble("#488ec9","#ccecff"),bauble("#d77a91","#ffe0e8"),
+`<svg viewBox="0 0 32 40" aria-hidden="true"><path d="M16 1v6" stroke="#f9dfa0" stroke-width="2"/><path d="m16 7 3 8 8 .6-6.2 5.1 2 8.1-6.8-4.4L9.2 29l2-8.1L5 15.6l8-.6z" fill="#ffcf58" stroke="#fff0b9" stroke-width="1.5" stroke-linejoin="round"/><path d="m12 16 2 2" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".8"/></svg>`,
+ hangingEmoji("🔔"),hangingEmoji("🎀"),
+ hangingEmoji("🍬"),
+`<svg viewBox="0 0 32 40" aria-hidden="true"><path d="M16 1v7" stroke="#f9dfa0" stroke-width="2"/><g fill="none" stroke="#a8dcf5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 13v18M8.2 17.5l15.6 9m0-9-15.6 9M16 15l-3-3m3 3 3-3m-3 17-3 3m3-3 3 3M9.5 18.3l-3-.3m3 .3-1-2.9m13 2.9 3-.3m-3 .3 1-2.9m-13 8.6-3 .3m3-.3-1 2.9m13-2.9 3 .3m-3-.3 1 2.9"/></g><circle cx="16" cy="22" r="2" fill="#fff1b8" stroke="#78b8e8" stroke-width="1"/></svg>`
+];
+$("tree").onclick=e=>{const r=$("tree").getBoundingClientRect(),o=document.createElement("span");o.className="orn";o.innerHTML=ornaments[Math.floor(Math.random()*ornaments.length)];o.style.left=e.clientX-r.left+"px";o.style.top=e.clientY-r.top+"px";$("tree").append(o)};
 $("clear").onclick=()=>document.querySelectorAll(".orn").forEach(o=>o.remove());
 // game
 const gc=$("game"),gx=gc.getContext("2d");let gameWidth=320,gameHeight=260,sack=160,playing=false,items=[],score,lives,last,wait,best=0;
