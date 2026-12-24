@@ -36,14 +36,27 @@ section{background:var(--panel);border-radius:18px;padding:18px;margin:22px 0}
 #count{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
 .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .gift{font-size:2.4rem;background:var(--pine)}
-#tree{position:relative;width:260px;height:300px;margin:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
-#tree .leaf{position:absolute;inset:0 0 30px;background:var(--pine);clip-path:polygon(50% 0,75% 35%,64% 35%,88% 68%,76% 68%,100% 100%,0 100%,24% 68%,12% 68%,36% 35%,25% 35%)}
-#tree .trunk{position:absolute;bottom:0;left:112px;width:36px;height:30px;background:#7a4a2b}
+#tree,#sharedTree{position:relative;width:260px;height:300px;margin:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+#tree{margin:0 auto 20px}
+#tree .leaf,#sharedTree .leaf{position:absolute;inset:0 0 30px;background:var(--pine);clip-path:polygon(50% 0,75% 35%,64% 35%,88% 68%,76% 68%,100% 100%,0 100%,24% 68%,12% 68%,36% 35%,25% 35%)}
+#tree .trunk,#sharedTree .trunk{position:absolute;bottom:0;left:112px;width:36px;height:30px;background:#7a4a2b}
 .orn{position:absolute;width:32px;height:40px;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 2px 2px #091a3280)}
 .orn svg{display:block;width:100%;height:100%;overflow:visible}
 .orn .emoji-hanger{display:flex;height:100%;align-items:center;flex-direction:column}
 .orn .orn-thread{width:1.5px;height:6px;border-radius:1px;background:#f9dfa0}
 .orn .orn-icon{font-size:1.5rem;line-height:1}
+.share-form{max-width:420px;margin:12px auto}
+.share-form label{display:block;text-align:left;font-weight:700}
+.share-status{min-height:1.6em}
+.share-link{overflow-wrap:anywhere}
+.private-note{background:#284873;border-radius:10px;padding:10px 14px;margin:10px 0;text-align:left}
+.private-note p{margin:4px 0}
+#shareDialog{width:min(92vw,520px);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);margin:auto;padding:20px;border:1px solid #ffcd57;border-radius:18px;background:var(--panel);color:var(--snow);text-align:center;box-shadow:0 20px 60px #0009}
+#shareDialog::backdrop{background:#071426cc;backdrop-filter:blur(3px)}
+.share-dialog-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.share-dialog-header h2{margin:0;font-size:1.6rem;white-space:nowrap}
+#closeShareDialog{padding:4px 10px;background:transparent;color:var(--snow);font-size:1.6rem;line-height:1}
+#sharedTree{margin:16px auto}
 .scratch-wrap{position:relative;max-width:340px;margin:12px auto}
 .scratch-message{height:240px;overflow-y:auto;overscroll-behavior:contain;background:var(--snow);color:var(--night);border-radius:12px;padding:16px;text-align:left;scrollbar-color:var(--berry) #dce5f2}
 .scratch-message h3{margin:0 0 10px;color:var(--berry);font-family:"Mountains of Christmas",cursive;font-size:1.7rem;line-height:1.2}
@@ -96,7 +109,8 @@ section{background:var(--panel);border-radius:18px;padding:18px;margin:22px 0}
 
 <section><h2>Decorate the tree</h2><p>Tap the tree to hang ornaments.</p>
 <div id="tree"><div class="leaf"></div><div class="trunk"></div></div>
-<p><button id="clear">Clear the tree</button></p></section>
+<div class="row"><button id="clear">Clear the tree</button><button id="shareTreeToggle" type="button">Share this tree</button></div>
+</section>
 
 <section><h2>Catch the gifts</h2><p>Slide Santa’s sack with your finger, mouse or arrow keys. 🎁 is 1 point, 🌟 is 3. Dodge the 🪨 coal!</p>
 <canvas id="game" width="320" height="360" tabindex="0" style="background:var(--night)"></canvas>
@@ -115,8 +129,60 @@ section{background:var(--panel);border-radius:18px;padding:18px;margin:22px 0}
 <section><h2>Christmas lights</h2><div id="lights" class="light-string" role="img" aria-label="Christmas lights are off"><span class="light-bulb"></span><span class="light-bulb"></span><span class="light-bulb"></span><span class="light-bulb"></span><span class="light-bulb"></span><span class="light-bulb"></span></div><p><button id="glow">Turn on the lights</button></p></section>
 </main>
 
+<dialog id="shareDialog" aria-labelledby="shareDialogTitle">
+<div class="share-dialog-header"><h2 id="shareDialogTitle">Share this tree</h2><button id="closeShareDialog" type="button" aria-label="Close sharing dialog">×</button></div>
+<p>Sign in or register to create a share link. Messages and codenames are private to you.</p>
+<p id="sharedConfigNotice" class="share-status"></p>
+<div id="ownerArea" class="hide">
+<form id="ownerAuthForm" class="share-form">
+<label for="ownerEmail">Owner email</label><input id="ownerEmail" type="email" autocomplete="email" required>
+<label for="ownerPassword">Password</label><input id="ownerPassword" type="password" autocomplete="current-password" minlength="8" required>
+<div class="row"><button type="button" id="ownerSignIn">Sign in</button><button type="button" id="ownerSignUp">Create owner account</button></div>
+<p id="ownerAuthStatus" class="share-status" aria-live="polite"></p>
+</form>
+<div id="ownerDashboard" class="hide">
+<p id="ownerSignedIn"></p>
+<p><button id="createSharedTree" type="button">Create a shareable tree</button> <button id="ownerSignOut" type="button">Sign out</button></p>
+<p id="ownerStatus" class="share-status" aria-live="polite"></p>
+<div id="ownedTrees"></div>
+</div>
+</div>
+</dialog>
+
+<main id="sharedView" class="hide">
+<h1>Decorate a Christmas tree</h1>
+<p id="sharedLoadStatus" class="share-status" aria-live="polite"></p>
+<form id="guestIdentityForm" class="share-form">
+<label for="guestCodename">Choose a codename</label><input id="guestCodename" maxlength="32" autocomplete="nickname" required>
+<p>Your codename is visible only to the tree owner.</p>
+<button type="submit">Join the tree</button>
+</form>
+<section id="guestWorkspace" class="hide">
+<p>Tap anywhere on the tree to hang an ornament. New decorations sync every few seconds.</p>
+<div id="sharedTree"><div class="leaf"></div><div class="trunk"></div></div>
+<p id="guestTreeStatus" class="share-status" aria-live="polite"></p>
+<form id="guestMessageForm" class="share-form">
+<label for="guestMessage">Leave a private message for the owner</label>
+<textarea id="guestMessage" maxlength="1000" rows="4" required></textarea>
+<button type="submit">Send private message</button>
+<p id="guestMessageStatus" class="share-status" aria-live="polite"></p>
+</form>
+</section>
+<p><a href="./index.html" style="color:var(--gold)">Back to the Christmas house</a></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>window.XMAS_SUPABASE_CONFIG={url:"https://rdqwdeysxjhtrtewzudr.supabase.co",anonKey:"sb_publishable_PihUpL_zDltrRhORUsEfGw_B_R6pVgq"};</script>
 <script>
 const $=id=>document.getElementById(id);
+const supabaseConfig=window.XMAS_SUPABASE_CONFIG||{};
+let supabaseClient=null,supabaseConfigError="";
+if(supabaseConfig.url&&supabaseConfig.anonKey){
+try{if(!window.supabase)throw new Error("Supabase client failed to load.");supabaseClient=window.supabase.createClient(supabaseConfig.url,supabaseConfig.anonKey)}
+catch(error){supabaseConfigError="Could not initialize Supabase. Check the project URL and public key.";console.error("Supabase setup failed.",error)}
+}
+const sharedTreeId=new URLSearchParams(location.search).get("tree");
+const sharedTreeIdIsValid=typeof sharedTreeId==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(sharedTreeId);
 // snow
 const c=$("snow"),x=c.getContext("2d");
 const size=()=>{c.width=innerWidth;c.height=innerHeight};size();onresize=size;
@@ -153,8 +219,169 @@ bauble("#bf3543","#ffd8d7"),bauble("#e5ad3b","#fff1b8"),bauble("#488ec9","#ccecf
  hangingEmoji("🍬"),
 `<svg viewBox="0 0 32 40" aria-hidden="true"><path d="M16 1v7" stroke="#f9dfa0" stroke-width="2"/><g fill="none" stroke="#a8dcf5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 13v18M8.2 17.5l15.6 9m0-9-15.6 9M16 15l-3-3m3 3 3-3m-3 17-3 3m3-3 3 3M9.5 18.3l-3-.3m3 .3-1-2.9m13 2.9 3-.3m-3 .3 1-2.9m-13 8.6-3 .3m3-.3-1 2.9m13-2.9 3 .3m-3-.3 1 2.9"/></g><circle cx="16" cy="22" r="2" fill="#fff1b8" stroke="#78b8e8" stroke-width="1"/></svg>`
 ];
-$("tree").onclick=e=>{const r=$("tree").getBoundingClientRect(),o=document.createElement("span");o.className="orn";o.innerHTML=ornaments[Math.floor(Math.random()*ornaments.length)];o.style.left=e.clientX-r.left+"px";o.style.top=e.clientY-r.top+"px";$("tree").append(o)};
+function placeOrnament(tree,kind,x,y,normalized=false,id=""){
+if(!Number.isInteger(kind)||kind<0||kind>=ornaments.length||!Number.isFinite(x)||!Number.isFinite(y))return null;
+const o=document.createElement("span");o.className="orn";o.setAttribute("aria-hidden","true");o.innerHTML=ornaments[kind];
+o.dataset.ornamentKind=String(kind);
+o.style.left=normalized?`${Math.max(0,Math.min(1,x))*100}%`:`${x}px`;
+o.style.top=normalized?`${Math.max(0,Math.min(1,y))*100}%`:`${y}px`;
+if(id)o.dataset.decorationId=id;
+tree.append(o);return o;
+}
+$("tree").onclick=e=>{const r=$("tree").getBoundingClientRect();placeOrnament($("tree"),Math.floor(Math.random()*ornaments.length),e.clientX-r.left,e.clientY-r.top)};
 $("clear").onclick=()=>document.querySelectorAll(".orn").forEach(o=>o.remove());
+let guestCodename="",sharedRefreshTimer=0;
+async function callSupabaseRpc(name,args){
+const {data,error}=await supabaseClient.rpc(name,args);
+if(error)throw error;
+return data;
+}
+function shareUrlFor(treeId){
+const url=new URL(location.href);url.searchParams.delete("tree");url.searchParams.set("tree",treeId);url.hash="";return url.toString();
+}
+async function refreshSharedTree(){
+try{
+const data=await callSupabaseRpc("get_shared_tree",{p_tree_id:sharedTreeId});
+if(!data){$("sharedLoadStatus").textContent="This shared tree wasn’t found.";return}
+const tree=$("sharedTree"),existing=new Set([...tree.querySelectorAll(".orn")].map(o=>o.dataset.decorationId));
+for(const item of data.decorations||[]){
+if(item&&typeof item.id==="string"&&!existing.has(item.id))placeOrnament(tree,Number(item.kind),Number(item.x),Number(item.y),true,item.id);
+}
+if(["Loading the shared tree…","Couldn’t load the shared tree. Please try again."].includes($("guestTreeStatus").textContent))$("guestTreeStatus").textContent="Tree loaded. New ornaments sync every few seconds.";
+}catch(error){console.error("Unable to load shared tree.",error);$("guestTreeStatus").textContent="Couldn’t load the shared tree. Please try again."}
+}
+async function loadOwnerActivity(treeId,container){
+container.replaceChildren();
+try{
+const activity=await callSupabaseRpc("get_owner_activity",{p_tree_id:treeId});
+if(!activity.length){container.textContent="No decorations or messages yet.";return}
+const ornamentNames=["red bauble","gold bauble","blue bauble","pink bauble","star","bell","ribbon","candy","snowflake"];
+for(const event of activity){
+const card=document.createElement("article");card.className="private-note";
+const heading=document.createElement("strong"),date=new Date(event.created_at).toLocaleString();
+heading.textContent=`${event.codename} · ${date}`;card.append(heading);
+const detail=document.createElement("p");
+detail.textContent=event.event_type==="message"?event.message:`Hung a ${ornamentNames[Number(event.kind)]||"decoration"}`;
+card.append(detail);container.append(card);
+}
+}catch(error){console.error("Unable to load private tree activity.",error);container.textContent="Couldn’t load this tree’s private activity."}
+}
+async function loadOwnedTrees(){
+const container=$("ownedTrees");container.replaceChildren();$("ownerStatus").textContent="Loading your trees…";
+try{
+const trees=await callSupabaseRpc("get_my_shared_trees");
+if(!trees.length){$("ownerStatus").textContent="Create a tree to get a shareable link.";return}
+$("ownerStatus").textContent="";
+for(const tree of trees){
+const card=document.createElement("div");card.className="private-note";
+const heading=document.createElement("h3");heading.textContent="Your shared tree";card.append(heading);
+const link=document.createElement("a");link.href=shareUrlFor(tree.id);link.textContent=link.href;link.className="share-link";link.target="_blank";link.rel="noopener";card.append(link);
+const copy=document.createElement("button");copy.type="button";copy.textContent="Copy link";copy.onclick=async()=>{
+try{await navigator.clipboard.writeText(link.href);$("ownerStatus").textContent="Share link copied."}
+catch(error){console.error("Unable to copy shared-tree link.",error);$("ownerStatus").textContent="Couldn’t copy automatically. Select and copy the link above."}
+};card.append(copy);
+const messages=document.createElement("button");messages.type="button";messages.textContent="View private activity";card.append(messages);
+const activity=document.createElement("div");messages.onclick=()=>loadOwnerActivity(tree.id,activity);card.append(activity);
+container.append(card);
+}
+}catch(error){console.error("Unable to load your shared trees.",error);$("ownerStatus").textContent="Couldn’t load your trees. Please try again."}
+}
+function updateOwnerSession(session){
+const signedIn=Boolean(session);
+$("ownerAuthForm").classList.toggle("hide",signedIn);
+$("ownerDashboard").classList.toggle("hide",!signedIn);
+if(signedIn){$("ownerSignedIn").textContent=`Signed in as ${session.user.email||"tree owner"}`;loadOwnedTrees()}
+else{$("ownedTrees").replaceChildren();$("ownerAuthStatus").textContent=""}
+}
+async function signInOwner(createAccount){
+const email=$("ownerEmail").value.trim(),password=$("ownerPassword").value;
+if(!email||!password){$("ownerAuthStatus").textContent="Enter your email and password.";return}
+$("ownerAuthStatus").textContent=createAccount?"Creating owner account…":"Signing in…";
+try{
+const response=createAccount?await supabaseClient.auth.signUp({email,password}):await supabaseClient.auth.signInWithPassword({email,password});
+if(response.error)throw response.error;
+if(createAccount&&!response.data.session)$("ownerAuthStatus").textContent="Check your email to confirm your account, then sign in.";
+else $("ownerAuthStatus").textContent="Signed in.";
+}catch(error){console.error(createAccount?"Unable to create owner account.":"Unable to sign in.",error);$("ownerAuthStatus").textContent=createAccount?"Couldn’t create account. Check the email and try again.":"Couldn’t sign in. Check your email and password."}
+}
+async function createSharedTree(){
+$("createSharedTree").disabled=true;$("ownerStatus").textContent="Creating your shareable tree…";
+try{
+const treeId=await callSupabaseRpc("create_shared_tree");
+if(typeof treeId!=="string")throw new Error("The tree creation request returned no ID.");
+const bounds=$("tree").getBoundingClientRect();
+const existing=[...$("tree").querySelectorAll(".orn")].map(ornament=>({
+kind:Number(ornament.dataset.ornamentKind),
+x:parseFloat(ornament.style.left)/bounds.width,
+y:parseFloat(ornament.style.top)/bounds.height
+}));
+const results=await Promise.allSettled(existing.map(decoration=>callSupabaseRpc("add_shared_decoration",{
+p_tree_id:treeId,p_codename:"Tree owner",p_kind:decoration.kind,p_x:decoration.x,p_y:decoration.y
+})));
+const failed=results.filter(result=>result.status==="rejected");
+for(const result of failed)console.error("Unable to copy a local ornament to the shared tree.",result.reason);
+await loadOwnedTrees();
+$("ownerStatus").textContent=failed.length
+?`Share link created, but ${failed.length} existing ornament${failed.length===1?"":"s"} couldn’t be copied.`
+:`Share link created with ${existing.length} current ornament${existing.length===1?"":"s"}.`;
+}catch(error){console.error("Unable to create shared tree.",error);$("ownerStatus").textContent="Couldn’t create a shareable tree. Please try again."}
+finally{$("createSharedTree").disabled=false}
+}
+async function joinSharedTree(event){
+event.preventDefault();
+guestCodename=$("guestCodename").value.trim();
+if(!guestCodename){$("sharedLoadStatus").textContent="Enter a codename to join.";return}
+$("guestIdentityForm").classList.add("hide");$("guestWorkspace").classList.remove("hide");
+$("guestTreeStatus").textContent="Loading the shared tree…";
+await refreshSharedTree();
+if(!sharedRefreshTimer)sharedRefreshTimer=window.setInterval(refreshSharedTree,6000);
+}
+async function addSharedDecoration(event){
+const bounds=$("sharedTree").getBoundingClientRect(),kind=Math.floor(Math.random()*ornaments.length);
+$("guestTreeStatus").textContent="Adding your ornament…";
+try{
+await callSupabaseRpc("add_shared_decoration",{p_tree_id:sharedTreeId,p_codename:guestCodename,p_kind:kind,p_x:(event.clientX-bounds.left)/bounds.width,p_y:(event.clientY-bounds.top)/bounds.height});
+$("guestTreeStatus").textContent="Your ornament was added.";await refreshSharedTree();
+}catch(error){console.error("Unable to add shared-tree decoration.",error);$("guestTreeStatus").textContent="Couldn’t add your ornament. Please try again."}
+}
+async function sendPrivateMessage(event){
+event.preventDefault();const message=$("guestMessage").value.trim();
+if(!message){$("guestMessageStatus").textContent="Write a message first.";return}
+$("guestMessageStatus").textContent="Sending privately to the owner…";
+try{
+await callSupabaseRpc("leave_shared_message",{p_tree_id:sharedTreeId,p_codename:guestCodename,p_message:message});
+$("guestMessage").value="";$("guestMessageStatus").textContent="Your private message was sent to the tree owner.";
+}catch(error){console.error("Unable to send private tree message.",error);$("guestMessageStatus").textContent="Couldn’t send your message. Please try again."}
+}
+function initializeSharing(){
+const shareDialog=$("shareDialog");
+$("shareTreeToggle").onclick=()=>{if(!shareDialog.open)shareDialog.showModal()};
+$("closeShareDialog").onclick=()=>shareDialog.close();
+shareDialog.onclick=e=>{if(e.target===shareDialog)shareDialog.close()};
+if(!supabaseClient){
+$("sharedConfigNotice").textContent=supabaseConfigError||"To enable shared trees, configure the Supabase project URL and public key in index.html.";
+if(sharedTreeId!==null){$("land").style.display="none";$("home").style.display="none";$("sharedView").classList.remove("hide");$("guestIdentityForm").classList.add("hide");$("sharedLoadStatus").textContent="Shared trees aren’t connected yet. The site owner needs to finish Supabase setup."}
+return;
+}
+$("ownerArea").classList.remove("hide");$("sharedConfigNotice").textContent="";
+$("ownerSignIn").onclick=()=>signInOwner(false);$("ownerSignUp").onclick=()=>signInOwner(true);
+$("ownerSignOut").onclick=async()=>{
+try{const {error}=await supabaseClient.auth.signOut();if(error)throw error}
+catch(error){console.error("Unable to sign out.",error);$("ownerStatus").textContent="Couldn’t sign out. Please try again."}
+};
+$("createSharedTree").onclick=createSharedTree;
+supabaseClient.auth.onAuthStateChange((_event,session)=>updateOwnerSession(session));
+supabaseClient.auth.getSession().then(({data,error})=>{
+if(error){console.error("Unable to check owner session.",error);$("ownerAuthStatus").textContent="Couldn’t check sign-in status."}
+else updateOwnerSession(data.session)
+}).catch(error=>{console.error("Unable to check owner session.",error);$("ownerAuthStatus").textContent="Couldn’t check sign-in status."});
+if(sharedTreeId!==null){
+$("land").style.display="none";$("home").style.display="none";$("sharedView").classList.remove("hide");
+if(!sharedTreeIdIsValid){$("guestIdentityForm").classList.add("hide");$("sharedLoadStatus").textContent="This share link doesn’t contain a valid tree ID.";return}
+$("sharedLoadStatus").textContent="Enter a codename to decorate this tree and leave a private note.";
+$("guestIdentityForm").onsubmit=joinSharedTree;$("sharedTree").onclick=addSharedDecoration;$("guestMessageForm").onsubmit=sendPrivateMessage;
+}
+}
 // game
 const gc=$("game"),gx=gc.getContext("2d");let gameWidth=320,gameHeight=260,sack=160,playing=false,items=[],score,lives,last,wait,best=0;
 function resizeGame(){
@@ -279,6 +506,7 @@ if(ac!==player)return;
 $("music").disabled=false;$("music").textContent="Stop song";$("music").setAttribute("aria-pressed","true");$("musicStatus").textContent=`Now playing: ${song.title} (repeating)`;
 scheduleSong(player,song);
 };
+initializeSharing();
 </script>
 </body>
 </html>
