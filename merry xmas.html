@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merry Christmas!!</title>
+<meta name="claude:search" content="A snowy Christmas website for friends. Open the front door, watch the countdown, unwrap Christmas messages, decorate a tree, play a gift-catching game, shake a snow globe, scratch a surprise card, design a parol, switch on lights and play Jingle Bells.">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#13294b;--panel:#1d3a66;--snow:#f4f8ff;--berry:#c8323c;--pine:#1f6b4a;--gold:#ffcd57;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--night);color:var(--snow);font:17px/1.6 Nunito,sans-serif;text-align:center}
+h1,h2{font-family:"Mountains of Christmas",cursive;line-height:1.1;margin:.3em 0}
+h1{font-size:clamp(2.6rem,10vw,4.5rem)}h2{font-size:2.1rem;color:var(--gold)}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:5}
+#game,#foil{display:block;width:100%;touch-action:none;border-radius:12px}
+#game{height:clamp(253px,55.2vw,345px)}
+#globe{font-size:4rem;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#9cc4ff,#13294b);border:5px solid var(--snow)}
+.shake{animation:sh .2s 5}@keyframes sh{25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+main{max-width:640px;margin:auto;padding:24px 18px}
+button,input,textarea{font:inherit;border-radius:10px;border:0;padding:10px 16px}
+button{background:var(--berry);color:#fff;font-weight:700;cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.6}
+button:focus-visible{outline:3px solid var(--gold)}
+input,textarea,select{font:inherit;border-radius:10px;border:0;padding:10px 16px;background:var(--snow);color:#13294b}
+input,textarea{width:100%;margin:5px 0}
+select{max-width:100%}
+
+section{background:var(--panel);border-radius:18px;padding:18px;margin:22px 0}
+#home,.hide{display:none}
+#home>.home-actions{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.door{width:200px;height:300px;margin:24px auto;border-radius:100px 100px 0 0;background:var(--berry);border:10px solid var(--snow);position:relative;transform-origin:left;transition:transform .9s}
+.door:before{content:"";position:absolute;width:90px;height:90px;border:18px dotted var(--pine);border-radius:50%;left:45px;top:55px}
+.door:after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:var(--gold);right:20px;top:180px}
+.open{transform:perspective(700px) rotateY(-75deg)}
+#count{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.gift{font-size:2.4rem;background:var(--pine)}
+#tree{position:relative;width:260px;height:300px;margin:auto;cursor:pointer}
+#tree .leaf{position:absolute;inset:0 0 30px;background:var(--pine);clip-path:polygon(50% 0,75% 35%,64% 35%,88% 68%,76% 68%,100% 100%,0 100%,24% 68%,12% 68%,36% 35%,25% 35%)}
+#tree .trunk{position:absolute;bottom:0;left:112px;width:36px;height:30px;background:#7a4a2b}
+.orn{position:absolute;transform:translate(-50%,-50%);font-size:1.5rem;pointer-events:none}
+.scratch-wrap{position:relative;max-width:340px;margin:12px auto}
+.scratch-message{height:240px;overflow-y:auto;overscroll-behavior:contain;background:var(--snow);color:var(--night);border-radius:12px;padding:16px;text-align:left;scrollbar-color:var(--berry) #dce5f2}
+.scratch-message h3{margin:0 0 10px;color:var(--berry);font-family:"Mountains of Christmas",cursive;font-size:1.7rem;line-height:1.2}
+.scratch-message p{margin:0 0 12px}
+#foil{position:absolute;inset:0;z-index:1;width:100%;height:100%;cursor:crosshair}
+#foil[hidden]{display:none}
+.parol-stage{width:min(100%,280px);margin:18px auto;padding:18px;border:1px solid #ffcd5755;border-radius:50%;background:radial-gradient(circle,#31517b 0,#1d3a66 68%);box-shadow:inset 0 0 24px #091a3280}
+#parol{display:block;width:min(100%,220px);height:auto;margin:auto;overflow:visible;transition:filter .3s}
+#parol #star{filter:drop-shadow(0 0 7px #ffcd57aa)}
+#parol #p1{stroke:#fff4d1;stroke-width:2;stroke-linejoin:round}
+#parol #p2{stroke:#fff4d1;stroke-width:3}
+.parol-colors{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:14px 0}
+.color-choice{display:flex;align-items:center;gap:8px;font-weight:700}
+.color-choice input{width:48px;height:42px;margin:0;padding:4px;border:2px solid #f4f8ff;border-radius:10px;cursor:pointer}
+.light-string{position:relative;display:flex;justify-content:center;gap:clamp(12px,4vw,22px);width:min(100%,340px);height:60px;margin:22px auto 10px}
+.light-string:before{content:"";position:absolute;left:5%;right:5%;top:12px;height:22px;border-top:3px solid #10233c;border-radius:50%;transform:rotate(-2deg)}
+.light-bulb{--bulb-color:#ff4c55;position:relative;z-index:1;width:20px;height:27px;margin-top:7px;border-radius:48% 48% 46% 46%;background:#627084;opacity:.72;transition:background .3s,box-shadow .3s,opacity .3s}
+.light-bulb:before{content:"";position:absolute;left:5px;top:-5px;width:10px;height:6px;border-radius:2px 2px 1px 1px;background:#aeb9c7}
+.light-bulb:nth-child(2){--bulb-color:#52df91}
+.light-bulb:nth-child(3){--bulb-color:#ffcf4b}
+.light-bulb:nth-child(4){--bulb-color:#58b9ff}
+.light-bulb:nth-child(5){--bulb-color:#d38cff}
+.light-bulb:nth-child(6){--bulb-color:#ff9a52}
+.light-string.lit .light-bulb{background:var(--bulb-color);opacity:1;box-shadow:0 0 14px var(--bulb-color);animation:twinkle 1.2s ease-in-out infinite alternate}
+.light-string.lit .light-bulb:nth-child(2n){animation-delay:.35s}
+@keyframes twinkle{to{filter:brightness(1.35);box-shadow:0 0 20px var(--bulb-color)}}
+@media(max-width:480px){#home>.home-actions{flex-direction:column;gap:10px}}
+@media(prefers-reduced-motion:reduce){.door{transition:none}#snow{display:none}.light-bulb{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<main id="land">
+<h1>Come in, it’s cold outside</h1>
+<p>A little Christmas house for my favorite people.</p>
+<div class="door" id="door"></div>
+<button id="enter">Open the door</button>
+</main>
+
+<main id="home">
+<h1>Merry Christmas, babies!</h1>
+<div id="count"></div>
+<p class="home-actions"><button id="music" aria-pressed="false">Play a random song</button><button id="back">Back to the door</button></p>
+<p id="musicStatus" aria-live="polite"></p>
+
+<section><h2>Unwrap a present</h2><p>Pick one to open a Christmas message.</p>
+<div class="row"><button class="gift">🎁</button><button class="gift">🎁</button><button class="gift">🎁</button></div>
+<p id="dare" aria-live="polite"></p></section>
+
+<section><h2>Decorate the tree</h2><p>Tap the tree to hang ornaments.</p>
+<div id="tree"><div class="leaf"></div><div class="trunk"></div></div>
+<p><button id="clear">Clear the tree</button></p></section>
+
+<section><h2>Catch the gifts</h2><p>Slide Santa’s sack with your finger, mouse or arrow keys. 🎁 is 1 point, 🌟 is 3. Dodge the 🪨 coal!</p>
+<canvas id="game" width="320" height="360" tabindex="0" style="background:var(--night)"></canvas>
+<p id="score" aria-live="polite"></p><button id="play">Start game</button></section>
+
+<section><h2>Shake the snow globe</h2><p>Give it a shake to hear your fortune for next year.</p><button id="globe" aria-label="Shake the snow globe">⛄</button><p id="fortune" aria-live="polite"></p></section>
+
+<section><h2>Scratch your surprise</h2><p>Scratch away the gold to unlock a little letter. Then scroll through the whole message.</p>
+<div class="scratch-wrap"><div id="message" class="scratch-message" role="region" aria-label="Your Christmas message" tabindex="0"></div><canvas id="foil" width="300" height="240" aria-label="Scratch the gold coating to reveal your Christmas message"></canvas></div>
+<p id="scratchStatus" aria-live="polite">Scratch away the cover to reveal the message (0% cleared).</p><p><button id="again">New card</button></p></section>
+
+<section><h2>Design your parol</h2><p>Pick your colors, then make it spin.</p>
+<div class="parol-stage"><svg id="parol" viewBox="-70 -70 140 160" aria-label="Your parol"><path d="M-22 43l-11 35M22 43l11 35" fill="none" stroke="#ffcd57" stroke-width="4" stroke-linecap="round" stroke-dasharray="3 5"/><g id="star"><circle r="64" fill="none" stroke="#ffcd57" stroke-width="2" stroke-dasharray="2 5"/><circle r="57" fill="#ffcd57" opacity=".12"/><path id="p1" fill="#c8323c" d="M0-60L12-22L42-42L22-12L60 0L22 12L42 42L12 22L0 60L-12 22L-42 42L-22 12L-60 0L-22-12L-42-42L-12-22Z"/><circle id="p2" r="18" fill="#ffcd57"/><circle r="7" fill="#fff4d1"/></g></svg></div>
+<div class="parol-colors"><label class="color-choice" for="c1">Star <input type="color" id="c1" value="#c8323c"></label><label class="color-choice" for="c2">Center <input type="color" id="c2" value="#ffcd57"></label></div><button id="twirl">Spin and glow</button></section>
+
+<section><h2>Christmas lights</h2><div id="lights" class="light-string" role="img" aria-label="Christmas lights are off"><span class="light-bulb"></span><span class="light-bulb"></span><span class="light-bulb"></span><span class="light-bulb"></span><span class="light-bulb"></span><span class="light-bulb"></span></div><p><button id="glow">Turn on the lights</button></p></section>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+// snow
+const c=$("snow"),x=c.getContext("2d");
+const size=()=>{c.width=innerWidth;c.height=innerHeight};size();onresize=size;
+const flakes=Array.from({length:90},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2.5+1}));
+(function fall(){x.clearRect(0,0,c.width,c.height);x.fillStyle="#ffffffcc";
+for(const f of flakes){f.y=(f.y+f.r/2000)%1;x.beginPath();x.arc(f.x*c.width+Math.sin(f.y*20)*12,f.y*c.height,f.r,0,7);x.fill()}
+requestAnimationFrame(fall)})();
+// pages
+function show(home){$("land").style.display=home?"none":"block";$("home").style.display=home?"block":"none";if(home)resizeGame();$("door").classList.remove("open");scrollTo(0,0)}
+$("enter").onclick=()=>{$("door").classList.add("open");setTimeout(()=>show(true),900)};
+$("back").onclick=()=>show(false);
+// countdown
+function tick(){const n=new Date();
+if(n.getMonth()==11&&n.getDate()==25){$("count").textContent="It’s Christmas Day! 🎄";return}
+let t=new Date(n.getFullYear(),11,25);if(n>t)t.setFullYear(n.getFullYear()+1);
+const s=Math.floor((t-n)/1000);
+$("count").textContent=`${Math.floor(s/86400)}d ${Math.floor(s/3600)%24}h ${Math.floor(s/60)%60}m ${s%60}s until Christmas`}
+tick();setInterval(tick,1000);
+// session-only keepsakes
+function getSessionValue(key){try{return sessionStorage.getItem(key)}catch(error){console.error(`Unable to read session value "${key}".`,error);return null}}
+function setSessionValue(key,value){try{sessionStorage.setItem(key,value)}catch(error){console.error(`Unable to save session value "${key}".`,error)}}
+// presents
+const dares=["Merry Christmas! I’m so glad you’re my friend.","May your holidays be full of food, laughter and good naps.","Thank you for being there this year. You matter a lot.","Wishing you a warm Christmas and a bright New Year.","You make ordinary days feel like a celebration.","Here’s to more memories together next year!"];
+const gifts=[...document.querySelectorAll(".gift")],savedDare=getSessionValue("xmasGiftMessage");
+if(savedDare){$("dare").textContent=savedDare;gifts.forEach(b=>b.disabled=true)}
+else gifts.forEach(b=>b.onclick=()=>{const message=pick(dares);$("dare").textContent=message;gifts.forEach(g=>g.disabled=true);setSessionValue("xmasGiftMessage",message)});
+// tree
+const orn=["🔴","⭐","🔔","🍬","🎀","🔵"];
+$("tree").onclick=e=>{const r=$("tree").getBoundingClientRect(),o=document.createElement("span");o.className="orn";o.textContent=orn[Math.floor(Math.random()*orn.length)];o.style.left=e.clientX-r.left+"px";o.style.top=e.clientY-r.top+"px";$("tree").append(o)};
+$("clear").onclick=()=>document.querySelectorAll(".orn").forEach(o=>o.remove());
+// game
+const gc=$("game"),gx=gc.getContext("2d");let gameWidth=320,gameHeight=260,sack=160,playing=false,items=[],score,lives,last,wait,best=0;
+function resizeGame(){
+const r=gc.getBoundingClientRect();if(!r.width||!r.height)return;
+const oldWidth=gameWidth,oldHeight=gameHeight,dpr=window.devicePixelRatio||1;
+gameWidth=r.width;gameHeight=r.height;gc.width=Math.round(gameWidth*dpr);gc.height=Math.round(gameHeight*dpr);gx.setTransform(dpr,0,0,dpr,0,0);
+if(oldWidth&&oldHeight){sack*=gameWidth/oldWidth;for(const i of items){i.x*=gameWidth/oldWidth;i.y*=gameHeight/oldHeight}}
+sack=Math.max(20,Math.min(gameWidth-20,sack));
+}
+resizeGame();window.addEventListener("resize",resizeGame);
+try{best=+localStorage.getItem("best")||0}catch(e){}
+gc.onpointermove=gc.onpointerdown=e=>{const r=gc.getBoundingClientRect();sack=Math.max(20,Math.min(gameWidth-20,e.clientX-r.left))};
+gc.onkeydown=e=>{const d={ArrowLeft:-30,ArrowRight:30}[e.key];if(d){e.preventDefault();sack=Math.max(20,Math.min(gameWidth-20,sack+d))}};
+function frame(now){const dt=Math.min((now-last)/1000,.05);last=now;wait-=dt;
+if(wait<=0){const r=Math.random();items.push({x:20+Math.random()*(gameWidth-40),y:-20,k:r<.25?"🪨":r<.35?"🌟":"🎁"});wait=Math.max(.35,.9-score*.015)}
+gx.clearRect(0,0,gameWidth,gameHeight);gx.textAlign="center";gx.font="30px sans-serif";
+items=items.filter(i=>{i.y+=(120+score*5)*(gameHeight/360)*dt;gx.fillText(i.k,i.x,i.y);
+if(i.y>gameHeight-50&&i.y<gameHeight-10&&Math.abs(i.x-sack)<34){if(i.k==="🪨")lives--;else score+=i.k==="🌟"?3:1;return false}return i.y<gameHeight+20});
+gx.font="46px sans-serif";gx.fillText("🎅",sack,gameHeight-10);
+$("score").textContent=`Score ${score} | Best ${Math.max(best,score)} | ${"❤️".repeat(lives)}`;
+if(lives>0&&$("home").style.display!=="none")requestAnimationFrame(frame);else{playing=false;best=Math.max(best,score);try{localStorage.setItem("best",best)}catch(e){}$("play").disabled=false;$("score").textContent=`Game over! You scored ${score}. Best ${best}.`}}
+$("play").onclick=()=>{if(playing)return;playing=true;items=[];score=0;lives=3;wait=0;last=performance.now();$("play").disabled=true;gc.focus({preventScroll:true});requestAnimationFrame(frame)};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+// globe
+const fortunes=["A trip with friends is coming.","Something you’ve worked hard for will pay off.","You’ll laugh until you cry, more than once.","A new hobby will find you.","Good food will follow you all year.","An unexpected kindness will brighten your week.","A brave little idea will grow into something wonderful.","You’ll find exactly the right words when they matter.","A cozy day is closer than you think.","A new friendship will bring fresh laughter.","Your patience is about to pay off.","A small adventure will become a favorite memory.","You’ll make more time for something you love.","A happy surprise is waiting just around the corner.","The next season will bring a reason to celebrate.","A meal shared with friends will warm your heart.","You’re closer to your goal than it feels.","A good opportunity will arrive at just the right time.","Your creativity will lead you somewhere new.","A year of bright moments is ahead."];
+const globe=$("globe"),savedFortune=getSessionValue("xmasGlobeFortune");
+if(savedFortune){$("fortune").textContent=savedFortune;globe.disabled=true}
+globe.onclick=()=>{if(globe.disabled)return;globe.classList.remove("shake");void globe.offsetWidth;globe.classList.add("shake");const fortune=pick(fortunes);$("fortune").textContent=fortune;globe.disabled=true;setSessionValue("xmasGlobeFortune",fortune)};
+// scratch
+const fc=$("foil"),fx=fc.getContext("2d",{willReadFrequently:true});
+const scratchMessages=[
+{title:"A special message for you.",paragraphs:[
+"hiii, merry christmas!! ❤️🎄",
+"i hope this christmas brings you happiness, peace, and all the good things your heart has been wishing for. whatever this year has been like for you, i hope you take a moment to appreciate yourself for making it through. you may have experienced things you never expected, faced challenges you never thought you'd overcome, or had moments when everything felt a little too much, but look at you, you're still here.",
+"i hope you know that you deserve good things, not just during christmas but every single day. i hope you never feel guilty for taking a break, choosing yourself, or giving yourself the time you need to grow. you don't have to figure everything out right away, and you don't have to have everything together just to be proud of yourself.",
+"as another year comes to an end, i hope you leave behind the worries, doubts, and things that no longer bring you happiness. may the coming year give you more reasons to smile, more chances to grow, and more moments that remind you how wonderful life can be.",
+"please don't be too hard on yourself. celebrate your little achievements, appreciate the people who make you happy, and never forget to enjoy the simple things. you deserve a life filled with genuine happiness and a heart that feels at peace.",
+"once again, merry christmas!! i hope you receive the same kindness and happiness that you give to the people around you. always take care of yourself, and remember that you are doing better than you think. you deserve to be happy, today and always. ❤️"
+]},
+{title:"A gentle reminder for you.",paragraphs:[
+"merry christmas!! ❤️🎄",
+"i hope you find a little time to slow down and notice how far you've come. even the steps nobody else sees count. making it through a difficult day, asking for help, trying again, or simply resting when you need to are all things worth being proud of.",
+"you don't need to earn kindness by being perfect or having everything figured out. you are allowed to learn as you go, change your mind, and take the path at your own pace. please offer yourself some of the patience you so easily give to the people you care about.",
+"may the new year bring calm mornings, unexpected laughter, good company, and chances to do more of what makes you feel like yourself. i hope you keep the people and little things that bring warmth close, and let go of what makes your heart feel heavy.",
+"you matter, and your presence makes a difference in ways you may not always notice. take care of yourself, celebrate the small wins, and remember that brighter days can arrive one gentle moment at a time. wishing you a peaceful christmas and a hopeful new year. ❤️"
+]},
+{title:"A little note for the new year.",paragraphs:[
+"hiii, merry christmas!! ❤️🎄",
+"as this year wraps up, i hope you can look back with kindness toward the person you were in every season. you were learning, adapting, and doing the best you could with what you knew at the time. you are allowed to feel proud of that.",
+"you can start again whenever you need to. there is no deadline for becoming who you want to be, and no single right way to build a happy life. keep choosing what feels honest and good for you, even if your progress comes in small steps.",
+"i hope the coming year makes room for new memories, meaningful conversations, peaceful days, and goals that excite you. may you meet people who make you feel safe to be yourself and discover places and moments that make you glad you went.",
+"thank you for being here and for sharing your light with the people around you. i hope you receive care as freely as you give it, and that you remember to save some of that care for yourself. you deserve good things, today and always. ❤️"
+]},
+{title:"You deserve a happy holiday.",paragraphs:[
+"merry christmas, lovely human!! ❤️🎄",
+"i hope today brings you something comforting, whether that's time with people you love, a favorite meal, a quiet moment, or simply a chance to breathe. the holiday doesn't have to be perfect to hold something good.",
+"please remember that your worth isn't measured by how much you get done or how cheerful you feel. you can take things one day at a time. rest is not falling behind, and asking someone to sit beside you is a kind thing to do for yourself.",
+"may the next year bring more moments where you feel understood, more chances to do things that make you curious, and more ordinary days that turn out lovely. i hope you keep finding reasons to laugh and keep making space for your own needs.",
+"i'm wishing you peace in your heart, kindness in your days, and hope for whatever comes next. keep going at your own pace. you are doing better than you think, and you deserve to be happy. ❤️"
+]}
+];
+let strokes=0;
+function unlockCard(){fc.hidden=true;$("scratchStatus").textContent="You cleared the cover! Scroll inside the card to read your message."; $("message").focus({preventScroll:true})}
+function foil(){
+const card=pick(scratchMessages),{title,paragraphs}=card;
+$("message").replaceChildren();
+const heading=document.createElement("h3");heading.textContent=title;$("message").append(heading);
+for(const text of paragraphs){const p=document.createElement("p");p.textContent=text;$("message").append(p)}
+$("message").scrollTop=0;strokes=0;
+fx.globalCompositeOperation="source-over";fx.fillStyle="#ffcd57";fx.fillRect(0,0,300,240);
+fx.fillStyle="#13294b";fx.font="bold 20px sans-serif";fx.textAlign="center";fx.fillText("Scratch to reveal",150,116);
+fc.hidden=false;$("scratchStatus").textContent="Scratch away the cover to reveal the message (0% cleared).";
+}
+foil();$("again").onclick=foil;
+function scratch(e){
+const r=fc.getBoundingClientRect();fx.globalCompositeOperation="destination-out";fx.beginPath();fx.arc((e.clientX-r.left)*300/r.width,(e.clientY-r.top)*240/r.height,22,0,7);fx.fill();
+if(++strokes%8===0){const pixels=fx.getImageData(0,0,300,240).data;let clear=0;for(let i=3;i<pixels.length;i+=4)if(pixels[i]===0)clear++;const cleared=clear/(pixels.length/4);$("scratchStatus").textContent=`Keep scratching the cover to reveal your message (${Math.floor(cleared*100)}% cleared).`;if(cleared>=.995)unlockCard()}
+}
+fc.onpointerdown=e=>{fc.setPointerCapture(e.pointerId);scratch(e)};
+fc.onpointermove=e=>{if(e.buttons)scratch(e)};
+// parol
+$("c1").oninput=e=>$("p1").setAttribute("fill",e.target.value);$("c2").oninput=e=>$("p2").setAttribute("fill",e.target.value);
+let spin;$("twirl").onclick=()=>{if(spin){spin.cancel();spin=0;$("parol").style.filter="";$("twirl").textContent="Spin and glow";return}
+spin=$("star").animate({transform:["rotate(0deg)","rotate(360deg)"]},{duration:4000,iterations:Infinity});$("parol").style.filter="drop-shadow(0 0 12px #ffcd57)";$("twirl").textContent="Stop"};
+// lights
+let lit=false;$("glow").onclick=()=>{lit=!lit;$("lights").classList.toggle("lit",lit);$("lights").setAttribute("aria-label",`Christmas lights are ${lit?"on":"off"}`);$("glow").textContent=lit?"Turn off the lights":"Turn on the lights"};
+// music
+const songs=[
+{title:"Jingle Bells",tempo:120,notes:"E4:1 E4:1 E4:2 E4:1 E4:1 E4:2 E4:1 G4:1 C4:1 D4:1 E4:4 F4:1 F4:1 F4:1 F4:1 F4:1 E4:1 E4:1 E4:1 E4:1 D4:1 D4:1 E4:1 D4:2 G4:2"},
+{title:"We Wish You a Merry Christmas",tempo:112,notes:"G4:1 C5:1 C5:1 D5:1 C5:1 B4:2 A4:1 A4:1 A4:2 D5:1 D5:1 E5:1 D5:1 C5:1 B4:2 G4:1 G4:1 E5:1 E5:1 F5:1 E5:1 D5:1 C5:2 A4:1 A4:1 G4:1 G4:1 A4:1 D4:1 B4:1 C5:2"},
+{title:"Deck the Halls",tempo:132,notes:"C5:1 C5:1 C5:1 D5:1 E5:1 E5:1 D5:1 E5:1 F5:1 G5:2 G4:1 A4:1 B4:1 C5:1 C5:1 C5:1 B4:1 A4:1 G4:1 A4:1 B4:1 C5:1 C5:1 B4:1 A4:1 G4:1 F4:1 E4:1 F4:1 G4:2"},
+{title:"Joy to the World",tempo:116,notes:"C5:2 B4:1 A4:1 G4:2 F4:1 E4:1 D4:2 C4:2 G4:2 A4:1 A4:1 B4:2 B4:2 C5:4 C5:2 D5:1 C5:1 B4:2 A4:1 G4:1 F4:2 E4:1 D4:1 C4:4"},
+{title:"Silent Night",tempo:88,notes:"G4:2 A4:1 G4:2 E4:4 G4:2 A4:1 G4:2 E4:4 D5:2 D5:2 B4:4 C5:2 C5:2 G4:4 A4:2 A4:2 C5:2 B4:2 A4:2 G4:2 A4:2 G4:2 E4:4"},
+{title:"Winter Lights (Original)",tempo:104,notes:"C4:1 E4:1 G4:2 A4:1 G4:1 E4:2 D4:1 F4:1 A4:2 G4:1 E4:1 C4:3 G4:1 B4:1 D5:2 C5:1 B4:1 G4:2 E4:1 G4:1 C5:2 A4:1 F4:1 D4:3"}
+];
+const frequencies={C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99};
+let ac,musicTimer=0;
+function stopMusic(message="Music stopped."){
+if(musicTimer){clearTimeout(musicTimer);musicTimer=0}
+const current=ac;ac=null;$("music").textContent="Play a random song";$("music").setAttribute("aria-pressed","false");$("musicStatus").textContent=message;
+if(current)current.close().catch(error=>{$("musicStatus").textContent="Couldn’t close the audio player.";console.error("Unable to close audio context.",error)});
+}
+function scheduleSong(player,song){
+if(ac!==player)return;
+let t=player.currentTime+.05;
+for(const token of song.notes.split(/\s+/)){
+const [name,beats]=token.split(":");const duration=60/song.tempo*Number(beats),frequency=frequencies[name];
+if(frequency){const oscillator=player.createOscillator(),gain=player.createGain();oscillator.type="triangle";oscillator.frequency.value=frequency;gain.gain.setValueAtTime(.0001,t);gain.gain.linearRampToValueAtTime(.16,t+.02);gain.gain.exponentialRampToValueAtTime(.001,t+Math.max(.04,duration-.02));oscillator.connect(gain).connect(player.destination);oscillator.start(t);oscillator.stop(t+duration)}
+t+=duration;
+}
+musicTimer=setTimeout(()=>{if(ac===player)scheduleSong(player,song)},Math.max(0,(t-player.currentTime)*1000));
+}
+$("music").onclick=async()=>{
+if(ac){stopMusic();return}
+const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+if(!AudioContextClass){$("musicStatus").textContent="Audio playback is not supported in this browser.";return}
+const song=songs[Math.floor(Math.random()*songs.length)];$("musicStatus").textContent="";
+try{ac=new AudioContextClass()}catch(error){$("musicStatus").textContent="Couldn’t start audio playback.";console.error("Unable to create audio context.",error);return}
+const player=ac;$("music").textContent="Loading song…";$("music").disabled=true;
+try{if(player.state==="suspended")await player.resume()}catch(error){$("musicStatus").textContent="Couldn’t start audio playback. Check your browser’s audio permissions.";console.error("Unable to resume audio context.",error);$("music").disabled=false;stopMusic("Audio playback stopped.");return}
+if(ac!==player)return;
+$("music").disabled=false;$("music").textContent="Stop song";$("music").setAttribute("aria-pressed","true");$("musicStatus").textContent=`Now playing: ${song.title} (repeating)`;
+scheduleSong(player,song);
+};
+</script>
+</body>
+</html>
